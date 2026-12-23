@@ -431,9 +431,10 @@ function sendPaymentReceiptWhatsApp() {
 async function checkBookingStatus() {
   const input = document.getElementById("statusQueryInput");
   const box = document.getElementById("statusResultBox");
-  const q = input ? input.value.trim() : "";
+  const rawQ = input ? input.value.trim() : "";
+  const q = rawQ.toUpperCase();
 
-  if (!q) {
+  if (!rawQ) {
     box.style.color = "#dc2626";
     box.textContent = "Please enter Booking ID (e.g. RES-101) or 10-digit phone number.";
     return;
@@ -443,33 +444,44 @@ async function checkBookingStatus() {
     const res = await fetch(`/check_status?q=${encodeURIComponent(q)}`);
     const data = await res.json();
     if (!res.ok || !data.found) {
-      const localMatch = residents.find((r) => r.id === q || r.phone === q);
+      const localMatch = residents.find(
+        (r) => String(r.id).toUpperCase() === q || String(r.phone).trim() === rawQ
+      );
       if (!localMatch) {
         box.style.color = "#dc2626";
         box.textContent = "No booking found for that ID or phone number.";
         return;
       }
-      renderStatusMessage(box, localMatch.id, localMatch.name, localMatch.room, localMatch.bookingStatus || "Pending");
+      renderStatusMessage(
+        box,
+        localMatch.id,
+        localMatch.name,
+        localMatch.room,
+        localMatch.bookingStatus || "Pending"
+      );
       return;
     }
     const b = data.booking;
     renderStatusMessage(box, b.resident_id, b.full_name, b.room_title, b.booking_status);
   } catch (_) {
-    const localMatch = residents.find((r) => r.id === q || r.phone === q);
+    const localMatch = residents.find(
+      (r) => String(r.id).toUpperCase() === q || String(r.phone).trim() === rawQ
+    );
     if (!localMatch) {
       box.style.color = "#dc2626";
       box.textContent = "Unable to check status right now.";
       return;
     }
-    renderStatusMessage(box, localMatch.id, localMatch.name, localMatch.room, localMatch.bookingStatus || "Pending");
+    renderStatusMessage(
+      box,
+      localMatch.id,
+      localMatch.name,
+      localMatch.room,
+      localMatch.bookingStatus || "Pending"
+    );
   }
 }
 
-function renderStatusMessage(box, id, name, room, status) {
-  const colorMap = { Approved: "#166534", Cancelled: "#991b1b", Pending: "#92400e" };
-  box.style.color = colorMap[status] || "#0f172a";
-  box.textContent = `${id} | ${name} | ${room} → Status: ${status}`;
-}
 
 /* ==========================================================================
    ADMIN DASHBOARD VIEW (PIN PROTECTED)
