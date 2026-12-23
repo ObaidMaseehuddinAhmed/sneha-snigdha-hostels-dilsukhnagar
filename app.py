@@ -101,15 +101,16 @@ def check_status():
 
     init_db()
     with get_db_connection() as conn:
-        row = conn.execute(
-            """
-            SELECT resident_id, full_name, phone, location, wing, room_title, rent_amount, join_date, booking_status, created_at
-            FROM bookings
-            WHERE resident_id = ? OR phone = ?
-            ORDER BY id DESC LIMIT 1
-            """,
-            (query, query),
-        ).fetchone()
+       row = conn.execute(
+    """
+    SELECT resident_id, full_name, phone, location, wing, room_title, rent_amount, join_date, booking_status, created_at
+    FROM bookings
+    WHERE UPPER(TRIM(resident_id)) = UPPER(TRIM(?)) OR TRIM(phone) = TRIM(?)
+    ORDER BY id DESC LIMIT 1
+    """,
+    (query, query),
+).fetchone()
+
 
     if not row:
         return jsonify({"found": False, "message": "No booking found"}), 404
