@@ -15,3 +15,4 @@ Full-stack hostel booking, Digital KYC onboarding, rent receipt, **Booking Statu
 3. Open `http://127.0.0.1:5000` in your browser.
    - **Demo Admin PIN:** `1234`
    - **Check Status:** Enter Booking ID (e.g., `RES-101`) or 10-digit phone number.
+live link :- https://sneha-snigdha-hostels-dilsukhnagar.onrender.com
