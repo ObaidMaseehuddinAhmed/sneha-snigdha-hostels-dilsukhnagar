@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneha Snigdha Hostels | Boys & Girls Separate Buildings – Dilsukh Nagar, Hyderabad</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  <!-- Top Gate & Fee Banner -->
+  <div class="top-banner">
+    ⏰ GATE WILL BE CLOSED 10:00 PM SHARPLY &nbsp;|&nbsp; 📝 Registration Fee: ₹500/- (Non-Refundable) &nbsp;|&nbsp; ✅ ₹0 Security Deposit
+  </div>
+
+  <!-- Sticky Navbar with Boys/Girls Wing Switcher -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <h1>SNEHA SNIGDHA HOSTELS</h1>
+        <span>Dilsukh Nagar, Hyderabad • Separate Buildings for Boys & Girls</span>
+      </div>
+
+      <div class="wing-switcher" role="group" aria-label="Select Hostel Wing">
+        <button type="button" id="btnBoys" class="wing-btn active-boys" onclick="switchWing('boys')">
+          👨 Boys Building
+        </button>
+        <button type="button" id="btnGirls" class="wing-btn" onclick="switchWing('girls')">
+          👩 Girls Building
+        </button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#rooms">Rooms & Beds</a>
+        <a href="#gallery">Photos</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#rules">Rules</a>
+        <a href="#booking">Book Bed</a>
+        <a href="#statusSection">Check Status</a>
+        <a href="#adminSection">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge" id="heroBadge">🏢 Boys Separate Building • Dilsukh Nagar, Hyderabad</div>
+        <h2 id="heroHeading">Comfortable & Affordable Boys Hostel in Dilsukh Nagar</h2>
+        <p id="heroDesc">
+          Dedicated separate building for Boys in Dilsukh Nagar with homely 3-time meals, high-speed Wi-Fi, morning hot water, washing machine access, and zero security deposit.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-white">📅 Book Bed / Visit Now</a>
+          <a href="tel:+919513034219" class="btn btn-outline-white">📞 Call: 95130 34219</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 id="heroCardTitle">⚡ Boys Building Quick Highlights</h3>
+        <ul class="hero-list">
+          <li><span>Location</span><strong>Dilsukh Nagar, Hyderabad</strong></li>
+          <li><span>Sharing Options</span><strong>1, 2, 3 & 4-Sharing</strong></li>
+          <li><span>Registration Fee</span><strong>₹500 (Non-Refundable)</strong></li>
+          <li><span>Security Deposit</span><strong>₹0 (No Deposit)</strong></li>
+          <li><span>Hot Water Timing</span><strong>6:00 AM – 9:00 AM</strong></li>
+          <li><span>Gate Closing Time</span><strong>10:00 PM Sharply</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. ROOM & BED AVAILABILITY MANAGEMENT -->
+  <section id="rooms">
+    <div class="section-header">
+      <span class="section-tag" id="roomsTag">Boys Separate Building Tariff</span>
+      <h2>Live Bed Availability & Room Sharing</h2>
+      <p>Filter by sharing type (1, 2, 3, or 4-Sharing) to view real-time bed status, monthly rent, and security deposit details in Dilsukh Nagar.</p>
+    </div>
+
+    <div class="wing-info-box">
+      <div>
+        <strong id="wingStatusTitle">Currently Viewing: Boys Separate Building (Dilsukh Nagar, Hyderabad)</strong>
+        <p id="wingStatusSub" style="font-size:0.9rem; color:var(--text-muted); margin-top:2px;">
+          Need Girls Hostel? Click "👩 Girls Building" at the top to switch theme, photos, and availability.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" id="quickToggleBtn" onclick="toggleWing()">
+        Switch to Girls Building →
+      </button>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter Rooms by Sharing Type">
+      <button type="button" class="filter-pill active" onclick="filterBySharing('all', this)">All Sharing Types</button>
+      <button type="button" class="filter-pill" onclick="filterBySharing('1', this)">1-Sharing</button>
+      <button type="button" class="filter-pill" onclick="filterBySharing('2', this)">2-Sharing</button>
+      <button type="button" class="filter-pill" onclick="filterBySharing('3', this)">3-Sharing</button>
+      <button type="button" class="filter-pill" onclick="filterBySharing('4', this)">4-Sharing</button>
+    </div>
+
+    <div class="pricing-grid" id="roomCardsGrid"></div>
+  </section>
+
+  <!-- Photo Gallery Section (No Popup Modals) -->
+  <section id="gallery">
+    <div class="section-header">
+      <span class="section-tag" id="galleryTag">Boys Hostel Photo Gallery</span>
+      <h2 id="galleryHeading">Sneha Snigdha Deluxe Boys Hostel Photos</h2>
+      <p>Building & room exterior views from our Dilsukh Nagar Justdial listing. Switch wing above to view Girls Hostel photos.</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryContainer"></div>
+
+    <div style="text-align:center; margin-top:22px;">
+      <a id="justdialAllPhotosBtn" href="https://www.justdial.com/Hyderabad/Sneha-Snigdha-Delux-Boys-Hostel-Behind-Konark-Theatre-Madhurapuri-Colony-Dilsukh-Nagar/040PXX40-XX40-190717124359-C1D6_BZDET/photos" target="_blank" rel="noopener" class="btn btn-primary">
+        📸 View All 6 Boys Hostel Photos on Justdial ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- Weekly Food Menu Section -->
+  <section id="menu">
+    <div class="section-header">
+      <span class="section-tag">Homely Mess & Tiffin</span>
+      <h2>Weekly Food Menu & Meal Timings</h2>
+      <p>Freshly prepared South Indian & North Indian meals served daily at fixed timings.</p>
+    </div>
+
+    <div class="meal-timings-bar">
+      <div class="timing-pill">
+        <h4>🌅 Morning Tiffin (Limited)</h4>
+        <p>7:30 AM to 9:15 AM</p>
+      </div>
+      <div class="timing-pill">
+        <h4>☀️ Afternoon Lunch</h4>
+        <p>12:30 PM to 2:00 PM</p>
+      </div>
+      <div class="timing-pill">
+        <h4>🌙 Night Dinner</h4>
+        <p>8:00 PM to 9:00 PM</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Morning Tiffin (7:30 – 9:15 AM)</th>
+            <th>Afternoon Lunch (12:30 – 2:00 PM)</th>
+            <th>Night Dinner (8:00 – 9:00 PM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monday</strong></td>
+            <td>Puri (5)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Tuesday</strong></td>
+            <td>Idly (5)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Wednesday</strong></td>
+            <td>Uttappam (3)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>White Rice or Bhagara Rice, Chicken, Rasam & Butter Milk <span class="nonveg-badge">Non-Veg</span></td>
+          </tr>
+          <tr>
+            <td><strong>Thursday</strong></td>
+            <td>Bonda (6)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Friday</strong></td>
+            <td>Lemon Rice</td>
+            <td>White Rice, Boiled Egg, Rasam <span class="nonveg-badge">Egg</span></td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Saturday</strong></td>
+            <td>Uttappam (3)</td>
+            <td>Rice, Dal, Curry, Butter Milk, Rasam</td>
+            <td>Rice, Sambar, Curry, Butter Milk</td>
+          </tr>
+          <tr>
+            <td><strong>Sunday</strong></td>
+            <td>Upma</td>
+            <td>Chicken, Rasam & Butter Milk, Bhagara Rice <span class="nonveg-badge">Non-Veg</span></td>
+            <td>White Rice, Chutney, Sambar & Butter Milk</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="menu-note">
+      ⚠️ Note: In Non-Veg Days (Wednesday Night & Sunday Afternoon), Chapati is Not Available.
+    </div>
+  </section>
+
+  <!-- Facilities & Rules -->
+  <section id="facilities">
+    <div class="section-header">
+      <span class="section-tag">Amenities</span>
+      <h2>Hostel Facilities</h2>
+      <p>Essential everyday comforts for students and working professionals.</p>
+    </div>
+
+    <div class="facilities-grid">
+      <div class="facility-card">
+        <h4>🚿 Hot Water (Morning)</h4>
+        <p>Hot water available every morning strictly from <strong>6:00 AM to 9:00 AM</strong>.</p>
+      </div>
+      <div class="facility-card">
+        <h4>📶 High-Speed Wi-Fi</h4>
+        <p>Reliable broadband internet across all floors for online classes & office work.</p>
+      </div>
+      <div class="facility-card">
+        <h4>🧺 Washing Machine</h4>
+        <p>Automatic washing machine facility available with dedicated usage guidelines.</p>
+      </div>
+      <div class="facility-card">
+        <h4>💧 RO Drinking Water</h4>
+        <p>24/7 purified mineral drinking water available on every floor.</p>
+      </div>
+      <div class="facility-card">
+        <h4>🧹 Daily Housekeeping</h4>
+        <p>Regular cleaning of rooms, corridors, and washrooms for hygiene.</p>
+      </div>
+      <div class="facility-card">
+        <h4>📹 CCTV & Warden</h4>
+        <p>24/7 CCTV surveillance and dedicated building wardens for Boys & Girls.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="section-header">
+      <span class="section-tag">Discipline & Guidelines</span>
+      <h2>Hostel Rules & Washing Machine Conditions</h2>
+      <p>Please read all hostel policies before admission.</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h3>📋 Hostel Conduct & Admission Rules</h3>
+        <ul>
+          <li><strong>Registration Fee:</strong> ₹500/- (Non-Refundable). <strong>No Refundable Security Deposit</strong> is collected.</li>
+          <li><strong>Gate Closing Time:</strong> Main gate closes at <strong>10:00 PM Sharply</strong> every night.</li>
+          <li><strong>Respect Management:</strong> Residents must behave respectfully with hostel workers and management at all times.</li>
+          <li><strong>Outside Responsibility:</strong> Management is not responsible for personal activities or incidents occurring outside hostel premises.</li>
+          <li><strong>Right to Vacate:</strong> Management reserves the right to ask any resident to vacate if their conduct is unsatisfactory.</li>
+          <li><strong>Note to Students:</strong> Your parents work hard to support your education—focus on your studies and build a bright future.</li>
+        </ul>
+      </div>
+
+      <div class="rule-box">
+        <h3>🧺 Washing Machine Usage Conditions</h3>
+        <ul>
+          <li><strong>Two-Button Operation:</strong> Use only <strong>1. POWER ON</strong> and <strong>2. START BUTTON</strong> (28-minute standard cycle).</li>
+          <li><strong>Do Not Open Door:</strong> Never open the washing machine lid/door while the machine is running.</li>
+          <li><strong>Minimum Load:</strong> Put a <strong>minimum of 9 pairs of clothes</strong> per wash; do not run for fewer clothes.</li>
+          <li><strong>Detergent Type:</strong> Use only <strong>Top-Load Surf / Liquid Detergent</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Bed Booking Section -->
+  <section id="booking">
+    <div class="section-header">
+      <span class="section-tag">Visit & Admission</span>
+      <h2>Dilsukh Nagar Location & Bed Booking</h2>
+      <p>Both Boys Separate Building and Girls Separate Building are conveniently located in Dilsukh Nagar, Hyderabad.</p>
+    </div>
+
+    <div class="booking-grid">
+      <div class="map-card">
+        <h3 style="color:var(--primary-dark);">📍 Dilsukh Nagar, Hyderabad</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+          Close to Dilsukhnagar Metro Station, Konark Theatre, Ohm Institute & main bus stops.
+        </p>
+
+        <iframe
+          class="map-frame"
+          title="Sneha Snigdha Hostels Dilsukh Nagar Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Dilsukhnagar%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="https://maps.app.goo.gl/XhadakcgWVYa3bkW7" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;">
+            🗺️ Open Exact Google Maps Pin ↗
+          </a>
+          <a href="tel:+919513034219" class="btn btn-whatsapp" style="flex:1;">
+            📞 Call: 95130 34219
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="color:var(--primary-dark);">📝 Book Your Bed</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+          Confirm booking to unlock <strong>Digital KYC Upload</strong> and the <strong>Month-End Rent Payment & Receipt Portal</strong>.
+        </p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required />
+            <div class="error-text" id="errName">Please enter your full name (at least 3 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">Phone / WhatsApp Number (10 Digits Only) *</label>
+            <input type="tel" id="phoneInput" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" required />
+            <div class="error-text" id="errPhone">Please enter a valid 10-digit mobile number.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="wingSelect">Select Building Wing (Dilsukh Nagar) *</label>
+            <select id="wingSelect" required>
+              <option value="Boys Separate Building">Boys Separate Building (Dilsukh Nagar)</option>
+              <option value="Girls Separate Building">Girls Separate Building (Dilsukh Nagar)</option>
+            </select>
+            <div class="error-text" id="errWing">Please select Boys or Girls building.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="roomSelect">Room Sharing Preference *</label>
+            <select id="roomSelect" required></select>
+            <div class="error-text" id="errRoom">Please select an available room sharing option.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="joinDate">Expected Joining Date *</label>
+            <input type="date" id="joinDate" required />
+            <div class="error-text" id="errDate">Please select your joining date.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="residentCategory">You Are A *</label>
+            <select id="residentCategory" required>
+              <option value="">-- Select Category --</option>
+              <option value="College Student">College Student</option>
+              <option value="Coaching / Competitive Exam Aspirant">Coaching / Exam Aspirant</option>
+              <option value="Working Professional">Working Professional</option>
+            </select>
+            <div class="error-text" id="errCategory">Please select your category.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem;">
+            ✅ Confirm Booking & Open Resident Portal
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. POST-BOOKING STUDENT ONBOARDING: DIGITAL KYC + RENT PAYMENT + RECEIPT -->
+  <div id="residentOnboardingPortal">
+    <div class="onboarding-shell">
+      <div class="onboarding-header">
+        <div>
+          <span class="section-tag" style="background:#dcfce7; color:#166534;">✅ Bed Reserved • Resident Onboarding Portal</span>
+          <h2 style="color:var(--primary-dark); margin-top:6px;">Digital KYC & Month-End Rent Payment</h2>
+          <p id="residentSummaryText" style="color:var(--text-muted); font-size:0.95rem;"></p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">MONTHLY RENT DUE AT MONTH-END</div>
+          <div id="dueRentAmount" style="font-size:2rem; font-weight:800; color:#16a34a;">₹5,500</div>
+        </div>
+      </div>
+
+      <div class="due-reminder-banner">
+        <strong id="dueReminderText">⏰ Upcoming Rent Due Reminder: Month-end rent is due by the last day of your billing month.</strong>
+        <span style="font-size:0.84rem; font-weight:700; color:#92400e;">Auto-Reminder Enabled</span>
+      </div>
+
+      <div class="kyc-section">
+        <h3>🪪 Step 1: Digital KYC Document Upload</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">
+          Upload your <strong>Aadhaar Card</strong> and <strong>College / Office ID</strong> (PDF, JPG, or PNG) to complete digital check-in verification.
+        </p>
+
+        <div class="kyc-grid">
+          <div class="kyc-upload-box">
+            <label for="kycAadhaarInput">1. Upload Aadhaar Card (Front & Back) *</label>
+            <input type="file" id="kycAadhaarInput" accept=".pdf,.jpg,.jpeg,.png" onchange="handleKycFilePreview('kycAadhaarInput', 'aadhaarPreviewChip')" />
+            <div id="aadhaarPreviewChip" class="kyc-preview-chip"></div>
+          </div>
+
+          <div class="kyc-upload-box">
+            <label for="kycIdInput">2. Upload College ID / Office ID Card *</label>
+            <input type="file" id="kycIdInput" accept=".pdf,.jpg,.jpeg,.png" onchange="handleKycFilePreview('kycIdInput', 'idPreviewChip')" />
+            <div id="idPreviewChip" class="kyc-preview-chip"></div>
+          </div>
+        </div>
+
+        <div class="kyc-status-bar">
+          <button type="button" class="btn btn-primary" onclick="submitDigitalKyc()">📤 Submit Digital KYC Documents</button>
+          <span id="kycSubmitStatus" style="font-size:0.9rem; font-weight:700;"></span>
+        </div>
+      </div>
+
+      <h3 style="color:var(--primary-dark); margin-bottom:14px;">💳 Step 2: Month-End Rent Payment & Instant Receipt</h3>
+      <div class="payment-options-grid">
+        <div class="pay-method-card">
+          <h4>1️⃣ Scan UPI QR Code</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+          <img id="upiQrImage" class="qr-img" alt="Hostel UPI QR Code" src="" />
+          <p style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">UPI ID: 9513034219@ybl</p>
+        </div>
+
+        <div class="pay-method-card">
+          <h4>2️⃣ PhonePe / GPay Number</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted);">Transfer to Hostel Management Number:</p>
+          <div style="font-size:1.4rem; font-weight:800; color:var(--primary); margin:14px 0;">
+            +91 95130 34219
+          </div>
+          <div style="display:grid; gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="copyHostelNumber()">📋 Copy Number</button>
+            <a id="upiDeepLink" href="#" class="btn btn-whatsapp">📲 Open UPI App</a>
+          </div>
+        </div>
+
+        <div class="pay-method-card">
+          <h4>3️⃣ Confirm Payment & Get Receipt</h4>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+            Enter UPI Transaction ID (or leave blank for auto-ref) to generate an instant printable receipt:
+          </p>
+          <input type="text" id="upiTxnInput" placeholder="Enter 12-digit UPI Ref / UTR" style="width:100%; padding:9px; border:1.5px solid var(--border); border-radius:8px; margin-bottom:10px;" />
+          <button type="button" class="btn btn-whatsapp" style="width:100%;" onclick="confirmUpiPaymentAndGenerateReceipt()">
+            🧾 Confirm Payment & Generate Receipt
+          </button>
+        </div>
+      </div>
+
+      <div id="rentReceiptCard">
+        <div class="receipt-top">
+          <div>
+            <h3 style="color:var(--primary-dark);">SNEHA SNIGDHA HOSTELS — OFFICIAL RENT RECEIPT</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Dilsukh Nagar, Hyderabad • Phone: +91 95130 34219</p>
+          </div>
+          <div style="text-align:right; font-weight:700; font-size:0.88rem;">
+            <div id="receiptNumber">Receipt #: SSH-000001</div>
+            <div id="receiptDate">Date: --</div>
+          </div>
+        </div>
+
+        <div class="receipt-grid">
+          <div><strong>Resident Name:</strong> <span id="rcptName"></span></div>
+          <div><strong>Mobile Number:</strong> <span id="rcptPhone"></span></div>
+          <div><strong>Location & Wing:</strong> <span id="rcptBranch"></span></div>
+          <div><strong>Room Category:</strong> <span id="rcptRoom"></span></div>
+          <div><strong>Amount Paid:</strong> <span id="rcptAmount" style="color:#16a34a; font-weight:800;"></span></div>
+          <div><strong>Transaction Ref:</strong> <span id="rcptTxn"></span></div>
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadReceiptTextFile()">⬇️ Download Receipt (.txt)</button>
+          <button type="button" class="btn btn-whatsapp" onclick="sendPaymentReceiptWhatsApp()">💬 Share on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. USER BOOKING STATUS CHECKER -->
+  <section id="statusSection">
+    <div class="section-header">
+      <span class="section-tag">Resident Tracker</span>
+      <h2>Check Booking Status</h2>
+      <p>Enter your Booking ID (e.g. RES-101) or 10-digit phone number to see if owner Approved, kept Pending, or Cancelled your booking.</p>
+    </div>
+
+    <div class="admin-panel" style="max-width:680px; margin:0 auto;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="statusQueryInput" placeholder="Enter Booking ID or 10-digit Phone" style="flex:1; min-width:220px; padding:10px 12px; border:1.5px solid var(--border); border-radius:9px;" />
+        <button type="button" class="btn btn-primary" onclick="checkBookingStatus()">Check Status</button>
+      </div>
+      <div id="statusResultBox" style="margin-top:14px; font-weight:700;"></div>
+    </div>
+  </section>
+
+  <!-- 4. ADMIN DASHBOARD VIEW (PIN PROTECTED) -->
+  <section id="adminSection">
+    <div class="section-header">
+      <span class="section-tag">Management Console</span>
+      <h2>Hostel Admin Dashboard</h2>
+      <p>View and manage total beds, occupied beds, available beds, approval status, and pending monthly rent across Boys & Girls buildings in Dilsukh Nagar.</p>
+    </div>
+
+    <div class="admin-panel">
+      <div id="adminLoginGate" class="admin-login-box">
+        <h3 style="color:var(--primary-dark); margin-bottom:8px;">🔒 Warden / Admin Login</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+          Enter Admin PIN to manage bed occupancy and rent records (Demo PIN: <strong>1234</strong>).
+        </p>
+        <div style="display:flex; gap:10px;">
+          <input type="password" id="adminPinInput" maxlength="6" placeholder="Enter Admin PIN" style="flex:1; padding:10px 12px; border:1.5px solid var(--border); border-radius:9px;" />
+          <button type="button" class="btn btn-primary" onclick="unlockAdminDashboard()">Unlock</button>
+        </div>
+        <div id="adminPinError" class="error-text" style="margin-top:8px;">Incorrect PIN. Please try again (Demo PIN: 1234).</div>
+      </div>
+
+      <div id="adminDashboardContent" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1.5px solid var(--border); padding-bottom:14px;">
+          <div>
+            <h3 style="color:var(--primary-dark);">📊 Dilsukh Nagar Live Occupancy & Rent Overview</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Use + / - buttons to update occupied beds or Accept/Cancel bookings.</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <select id="adminWingFilter" style="padding:8px 12px; border-radius:999px; border:1.5px solid var(--primary); font-weight:700; font-size:0.85rem;" onchange="renderAdminDashboard()">
+              <option value="all">All Buildings (Boys + Girls)</option>
+              <option value="boys">Boys Separate Building Only</option>
+              <option value="girls">Girls Separate Building Only</option>
+            </select>
+            <button type="button" class="btn btn-secondary" onclick="lockAdminDashboard()">🔒 Lock</button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <span>Total Beds</span>
+            <strong id="statTotalBeds">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Occupied Beds</span>
+            <strong id="statOccupiedBeds" style="color:#0284c7;">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Available Beds</span>
+            <strong id="statAvailableBeds" style="color:#16a34a;">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Pending Rent Residents</span>
+            <strong id="statPendingRent" style="color:#d97706;">0</strong>
+          </div>
+        </div>
+
+        <h4 style="color:var(--primary-dark); margin-bottom:10px;">🛏️ Dilsukh Nagar Bed Inventory</h4>
+        <div class="table-wrap" style="margin-bottom:26px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Building Wing</th>
+                <th>Sharing Type</th>
+                <th>Monthly Rent</th>
+                <th>Total Beds</th>
+                <th>Occupied Beds</th>
+                <th>Live Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminInventoryBody"></tbody>
+          </table>
+        </div>
+
+        <h4 style="color:var(--primary-dark); margin-bottom:10px;">🧾 Resident KYC, Booking Approval & Monthly Rent Status</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Resident</th>
+                <th>Building Wing</th>
+                <th>Room</th>
+                <th>Rent</th>
+                <th>KYC Status</th>
+                <th>Rent Status</th>
+                <th>Booking Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminResidentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>SNEHA SNIGDHA HOSTELS</strong> — Separate Buildings for Boys & Girls • Dilsukh Nagar, Hyderabad</p>
+    <p style="margin-top:6px;">
+      Phone / WhatsApp: <a href="tel:+919513034219">+91 95130 34219</a> &nbsp;|&nbsp;
+      <a href="https://maps.app.goo.gl/XhadakcgWVYa3bkW7" target="_blank" rel="noopener">Google Maps Location</a>
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="floating-wa" href="https://wa.me/919513034219?text=Hi%20Sneha%20Snigdha%20Hostels%20(Dilsukh%20Nagar),%20I%20want%20to%20enquire%20about%20bed%20availability." target="_blank" rel="noopener">
+    💬 WhatsApp: 95130 34219
+  </a>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
