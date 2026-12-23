@@ -428,11 +428,13 @@ function sendPaymentReceiptWhatsApp() {
 /* ==========================================================================
    USER BOOKING STATUS CHECKER
    ========================================================================== */
+
 async function checkBookingStatus() {
   const input = document.getElementById("statusQueryInput");
   const box = document.getElementById("statusResultBox");
   const rawQ = input ? input.value.trim() : "";
-  const q = rawQ.toUpperCase();
+  const cleanDigits = rawQ.replace(/\D/g, "").slice(-10);
+  const upperQ = rawQ.toUpperCase();
 
   if (!rawQ) {
     box.style.color = "#dc2626";
@@ -440,48 +442,44 @@ async function checkBookingStatus() {
     return;
   }
 
-  try {
-    const res = await fetch(`/check_status?q=${encodeURIComponent(q)}`);
-    const data = await res.json();
-    if (!res.ok || !data.found) {
-      const localMatch = residents.find(
-        (r) => String(r.id).toUpperCase() === q || String(r.phone).trim() === rawQ
-      );
-      if (!localMatch) {
-        box.style.color = "#dc2626";
-        box.textContent = "No booking found for that ID or phone number.";
-        return;
-      }
-      renderStatusMessage(
-        box,
-        localMatch.id,
-        localMatch.name,
-        localMatch.room,
-        localMatch.bookingStatus || "Pending"
-      );
-      return;
-    }
-    const b = data.booking;
-    renderStatusMessage(box, b.resident_id, b.full_name, b.room_title, b.booking_status);
-  } catch (_) {
-    const localMatch = residents.find(
-      (r) => String(r.id).toUpperCase() === q || String(r.phone).trim() === rawQ
-    );
-    if (!localMatch) {
-      box.style.color = "#dc2626";
-      box.textContent = "Unable to check status right now.";
-      return;
-    }
-    renderStatusMessage(
-      box,
-      localMatch.id,
-      localMatch.name,
-      localMatch.room,
-      localMatch.bookingStatus || "Pending"
-    );
-  }
-}
+  const savedResidents = JSON.parse(localStorage.getItem("ssh_dn_residents_v7") || "[]");
+  const allResidents = [...residents, ...savedResidents];
 
+  const findLocal = () =>
+    allResidents.find((r) => {
+      const idMatch = String(r.id || "").trim().toUpperCase() === upperQ;
+      const phoneDigits = String(r.phone || "").replace(/\D/g, "").slice(-10);
+      const phoneMatch = cleanDigits.length === 10 && phoneDigits === cleanDigits;
+      return idMatch || phoneMatch;
+    });
+
+  try {
+    const queryParam = cleanDigits.length === 10 && !upperQ.startsWith("RES-") ? cleanDigits : upperQ;
+    const res = await fetch(`/check_status?q=${encodeURIComponent(queryParam)}`);
+    const data = await res.json();
+
+    if (res.ok && data.found && data.booking) {
+      const b = data.booking;
+      renderStatusMessage(box, b.resident_id, b.full_name, b.room_title, b.booking_status);
+      return;
+    }
+  } catch (_) {}
+
+  const localMatch = findLocal();
+  if (!localMatch) {
+    box.style.color = "#dc2626";
+    box.textContent = "No booking found for that ID or phone number.";
+    return;
+  }
+
+  renderStatusMessage(
+    box,
+    localMatch.id,
+    localMatch.name,
+    localMatch.room,
+    localMatch.bookingStatus || "Pending"
+  );
+}
 
 /* ==========================================================================
    ADMIN DASHBOARD VIEW (PIN PROTECTED)
